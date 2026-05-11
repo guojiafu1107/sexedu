@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 小种子成长记 - 儿童性教育绘本</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* ===== Reset & Base ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #FFF8F0;
+            color: #4A3728;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== Typography ===== */
+        h1, h2, h3, h4 { font-weight: 700; }
+        p { line-height: 1.8; }
+
+        /* ===== Loading Screen ===== */
+        #loading-screen {
+            position: fixed; inset: 0; z-index: 9999;
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE8D6 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loading-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-seed {
+            font-size: 4rem; animation: seedBounce 1.2s ease-in-out infinite;
+        }
+        @keyframes seedBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+        .loader-text {
+            margin-top: 1rem; font-size: 1.1rem; color: #C4956A;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* ===== Navigation Header ===== */
+        .main-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 0.6rem 1rem;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 2px solid #FFE0C0;
+            box-shadow: 0 2px 20px rgba(196, 149, 106, 0.1);
+        }
+        .logo {
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: 1.2rem; font-weight: 700; color: #C4956A;
+            text-decoration: none;
+        }
+        .logo-icon { font-size: 1.8rem; }
+        .nav-links {
+            display: flex; gap: 0.3rem; flex-wrap: wrap;
+        }
+        .nav-links a {
+            padding: 0.4rem 0.7rem; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 500; color: #8B7355;
+            text-decoration: none; transition: all 0.3s;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #FFE0C0; color: #7A5C3A;
+        }
+        .menu-toggle {
+            display: none; background: none; border: none;
+            font-size: 1.8rem; cursor: pointer; color: #C4956A;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(255, 248, 240, 0.98);
+                flex-direction: column; padding: 1rem;
+                border-bottom: 2px solid #FFE0C0;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            }
+            .nav-links.open { display: flex; }
+            .menu-toggle { display: block; }
+            .nav-links a { padding: 0.8rem; font-size: 1rem; border-radius: 10px; }
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            margin-top: 70px;
+            min-height: calc(100vh - 70px);
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(180deg, #FFF8F0 0%, #FFE8D6 40%, #FFD6B0 100%);
+            padding: 2rem 1rem;
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(255,200,150,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255,180,120,0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .floating-elements {
+            position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+        }
+        .float-item {
+            position: absolute; font-size: 2rem; opacity: 0.3;
+            animation: floatAround 15s ease-in-out infinite;
+        }
+        .float-item:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .float-item:nth-child(2) { top: 20%; right: 10%; animation-delay: -3s; font-size: 1.5rem; }
+        .float-item:nth-child(3) { bottom: 30%; left: 8%; animation-delay: -6s; font-size: 2.5rem; }
+        .float-item:nth-child(4) { bottom: 15%; right: 5%; animation-delay: -9s; }
+        .float-item:nth-child(5) { top: 50%; left: 50%; animation-delay: -12s; font-size: 1.8rem; }
+        @keyframes floatAround {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(10deg); }
+            50% { transform: translateY(-10px) rotate(-5deg); }
+            75% { transform: translateY(-25px) rotate(8deg); }
+        }
+
+        .hero-content {
+            position: relative; z-index: 1;
+            text-align: center; max-width: 700px;
+        }
+        .hero-icon {
+            font-size: 5rem; margin-bottom: 1rem;
+            animation: heroFloat 3s ease-in-out infinite;
+        }
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+        .hero h1 {
+            font-size: 2.8rem; font-weight: 900;
+            background: linear-gradient(135deg, #E8976A, #C4956A);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.8rem;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem; color: #8B7355;
+            margin-bottom: 1.5rem; line-height: 1.6;
+        }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.9rem 2.2rem; border-radius: 50px;
+            background: linear-gradient(135deg, #FF9A76, #E8976A);
+            color: #fff; font-size: 1.1rem; font-weight: 700;
+            border: none; cursor: pointer; text-decoration: none;
+            box-shadow: 0 8px 25px rgba(232, 151, 106, 0.4);
+            transition: all 0.3s;
+        }
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(232, 151, 106, 0.5);
+        }
+
+        /* ===== Section Common ===== */
+        .section {
+            padding: 4rem 1rem;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem; font-weight: 700; color: #7A5C3A;
+            margin-bottom: 0.8rem;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #B8956E; font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ===== Books Grid ===== */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            padding: 0 0.5rem;
+        }
+        .book-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 4px 20px rgba(196, 149, 106, 0.1);
+            border: 2px solid #FFE8D6;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .book-card::after {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FF9A76, #FFD6B0, #FF9A76);
+            transform: scaleX(0); transition: transform 0.4s;
+        }
+        .book-card:hover::after { transform: scaleX(1); }
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(196, 149, 106, 0.2);
+            border-color: #FFD6B0;
+        }
+        .book-cover {
+            width: 100px; height: 100px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.8rem;
+        }
+        .book-cover.c1 { background: linear-gradient(135deg, #FFF0E6, #FFE0D0); }
+        .book-cover.c2 { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+        .book-cover.c3 { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); }
+        .book-cover.c4 { background: linear-gradient(135deg, #F3E5F5, #E1BEE7); }
+        .book-cover.c5 { background: linear-gradient(135deg, #FBE9E7, #FFCCBC); }
+        .book-cover.c6 { background: linear-gradient(135deg, #FFF8E1, #FFECB3); }
+
+        .book-card h3 {
+            font-size: 1.15rem; color: #5C4033; margin-bottom: 0.5rem;
+        }
+        .book-card p {
+            font-size: 0.88rem; color: #8B7355;
+            margin-bottom: 1rem; line-height: 1.6;
+        }
+        .book-tag {
+            display: inline-block;
+            padding: 0.2rem 0.8rem; border-radius: 12px;
+            font-size: 0.75rem; font-weight: 500;
+        }
+        .tag-age3 { background: #E8F5E9; color: #4CAF50; }
+        .tag-age5 { background: #FFF3E0; color: #FF9800; }
+        .tag-age7 { background: #E3F2FD; color: #2196F3; }
+
+        /* ===== Picture Book Reader ===== */
+        .reader-overlay {
+            position: fixed; inset: 0; z-index: 200;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            display: none;
+            opacity: 0; transition: opacity 0.5s;
+        }
+        .reader-overlay.open { display: block; opacity: 1; }
+
+        .reader-panel {
+            position: fixed; inset: 0; z-index: 201;
+            display: none;
+            justify-content: center; align-items: center;
+            padding: 1rem;
+        }
+        .reader-panel.open { display: flex; }
+
+        .reader-container {
+            background: #FFFBF7;
+            border-radius: 28px;
+            width: 100%;
+            max-width: 780px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+            position: relative;
+            animation: readerIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes readerIn {
+            0% { transform: scale(0.8) translateY(40px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .reader-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-bottom: 2px solid #FFE8D6;
+            background: #FFFBF7;
+            border-radius: 28px 28px 0 0;
+            position: sticky; top: 0; z-index: 5;
+        }
+        .reader-header .book-title {
+            font-size: 1.1rem; font-weight: 700; color: #7A5C3A;
+        }
+        .reader-close {
+            background: none; border: none;
+            font-size: 1.8rem; cursor: pointer;
+            color: #C4956A; transition: transform 0.3s;
+            padding: 0.2rem; line-height: 1;
+        }
+        .reader-close:hover { transform: rotate(90deg); }
+
+        .reader-progress {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+        }
+        .progress-bar {
+            flex: 1; height: 4px; background: #FFE8D6;
+            border-radius: 2px; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; background: linear-gradient(90deg, #FF9A76, #E8976A);
+            border-radius: 2px; transition: width 0.5s ease;
+        }
+        .progress-text {
+            font-size: 0.8rem; color: #B8956E; font-weight: 500;
+            min-width: 4rem; text-align: right;
+        }
+
+        /* ===== Story Page ===== */
+        .story-page {
+            padding: 1.5rem 2rem 2rem;
+            min-height: 350px;
+        }
+        .story-page-inner {
+            max-width: 650px; margin: 0 auto;
+            animation: pageIn 0.6s ease;
+        }
+        @keyframes pageIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-illustration {
+            text-align: center; font-size: 5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        .page-illustration.small { font-size: 3.5rem; }
+        .page-illustration.large { font-size: 6rem; }
+
+        .page-content h2 {
+            font-size: 1.5rem; color: #7A5C3A;
+            text-align: center; margin-bottom: 1.2rem;
+        }
+        .page-content p {
+            font-size: 1.05rem; color: #5C4033;
+            margin-bottom: 1rem;
+        }
+        .page-content .highlight {
+            background: linear-gradient(180deg, transparent 60%, #FFE8D6 60%);
+            font-weight: 700; color: #7A5C3A;
+        }
+
+        .page-content .tip-box {
+            background: #FFF8F0;
+            border: 2px solid #FFE0C0;
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-top: 1rem;
+        }
+        .tip-box .tip-label {
+            font-weight: 700; color: #E8976A;
+            font-size: 0.9rem; margin-bottom: 0.5rem;
+        }
+        .tip-box p { font-size: 0.92rem; color: #6B5744; }
+        .tip-box .tip-icon { font-size: 1.5rem; }
+
+        .page-question {
+            background: #FFF0E6;
+            border: 2px dashed #FFD6B0;
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+        .page-question .q-label {
+            font-weight: 700; color: #E8976A; font-size: 0.9rem;
+        }
+        .page-question p { font-size: 0.95rem; color: #6B5744; }
+
+        /* ===== Reader Navigation ===== */
+        .reader-nav {
+            display: flex; align-items: center; justify-content: center;
+            gap: 1rem; padding: 1rem 1.5rem 1.5rem;
+        }
+        .reader-nav button {
+            padding: 0.7rem 1.5rem; border-radius: 25px;
+            border: 2px solid #FFE0C0;
+            background: #fff;
+            color: #7A5C3A; font-size: 0.95rem; font-weight: 500;
+            cursor: pointer; transition: all 0.3s;
+            display: flex; align-items: center; gap: 0.4rem;
+        }
+        .reader-nav button:hover:not(:disabled) {
+            background: #FFE8D6; border-color: #E8976A;
+        }
+        .reader-nav button:disabled {
+            opacity: 0.4; cursor: not-allowed;
+        }
+        .reader-nav .btn-primary {
+            background: linear-gradient(135deg, #FF9A76, #E8976A);
+            border-color: transparent;
+            color: #fff; font-weight: 700;
+            box-shadow: 0 4px 15px rgba(232, 151, 106, 0.3);
+        }
+        .reader-nav .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(232, 151, 106, 0.4);
+        }
+
+        /* ===== Page Indicator ===== */
+        .page-dots {
+            display: flex; align-items: center; justify-content: center;
+            gap: 0.4rem; padding: 0 1.5rem 0.5rem;
+        }
+        .page-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #FFE0C0; transition: all 0.3s;
+            cursor: pointer;
+        }
+        .page-dot.active {
+            background: #E8976A; width: 24px; border-radius: 4px;
+        }
+
+        /* ===== Parent Guide Section ===== */
+        .parent-section {
+            padding: 3rem 1rem;
+            background: #FFFBF7;
+        }
+        .parent-guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem; max-width: 1000px; margin: 0 auto;
+        }
+        .guide-card {
+            background: #fff;
+            border: 2px solid #FFE8D6;
+            border-radius: 20px; padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(196,149,106,0.08);
+        }
+        .guide-card .icon { font-size: 2rem; margin-bottom: 0.8rem; }
+        .guide-card h3 {
+            font-size: 1.05rem; color: #5C4033; margin-bottom: 0.5rem;
+        }
+        .guide-card p {
+            font-size: 0.9rem; color: #8B7355; line-height: 1.7;
+        }
+
+        /* ===== Footer ===== */
+        .main-footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: #FFF0E6;
+            color: #B8956E;
+            font-size: 0.85rem;
+        }
+        .main-footer p { margin-bottom: 0.3rem; }
+
+        /* ===== Scrollbar ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #FFF8F0; }
+        ::-webkit-scrollbar-thumb { background: #FFD6B0; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E8976A; }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .hero-icon { font-size: 3.5rem; }
+            .reader-container { max-height: 95vh; border-radius: 20px; }
+            .story-page { padding: 1.2rem 1.2rem 1.5rem; }
+            .page-illustration { font-size: 3.5rem; }
+            .page-illustration.large { font-size: 4.5rem; }
+            .page-content h2 { font-size: 1.25rem; }
+            .reader-nav { flex-wrap: wrap; }
+            .reader-nav button { flex: 1; min-width: 100px; justify-content: center; }
+            .section-title { font-size: 1.6rem; }
+            .books-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== Loading Screen ===== -->
+<div id="loading-screen">
+    <div class="loader-seed">🌱</div>
+    <div class="loader-text">小种子正在长大……</div>
+</div>
+
+<!-- ===== Header ===== -->
+<header class="main-header">
+    <a href="#" class="logo" onclick="scrollToTop()">
+        <span class="logo-icon">🌱</span>
+        <span>小种子成长记</span>
+    </a>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav class="nav-links" id="navLinks">
+        <a href="#books" class="active" onclick="closeMenu()">📚 绘本馆</a>
+        <a href="#parent-guide" onclick="closeMenu()">👨‍👩‍👧 家长指南</a>
+        <a href="#about" onclick="closeMenu()">💖 关于我们</a>
+    </nav>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+    <div class="floating-elements">
+        <span class="float-item">🌸</span>
+        <span class="float-item">🦋</span>
+        <span class="float-item">🌻</span>
+        <span class="float-item">🐝</span>
+        <span class="float-item">🌈</span>
+    </div>
+    <div class="hero-content">
+        <div class="hero-icon">📖</div>
+        <h1>和爸爸妈妈一起<br>认识奇妙的身体</h1>
+        <p class="hero-subtitle">
+            温馨的绘本故事，帮助孩子了解自己的身体<br>
+            学会保护自己，尊重他人
+        </p>
+        <a href="#books" class="hero-cta">
+            🎨 开始看绘本
+        </a>
+    </div>
+</section>
+
+<!-- ===== Books Section ===== -->
+<section class="section" id="books">
+    <h2 class="section-title">📚 绘本馆</h2>
+    <p class="section-subtitle">点击封面，和孩子一起翻开故事的扉页吧</p>
+    <div class="books-grid" id="booksGrid"></div>
+</section>
+
+<!-- ===== Parent Guide ===== -->
+<section class="parent-section" id="parent-guide">
+    <div class="section" style="padding-top:0;">
+        <h2 class="section-title">👨‍👩‍👧 家长指南</h2>
+        <p class="section-subtitle">和孩子一起学习，让性教育成为温暖的亲子时光</p>
+        <div class="parent-guide-grid">
+            <div class="guide-card">
+                <div class="icon">💬</div>
+                <h3>如何开始对话</h3>
+                <p>从小问题开始，比如"宝宝是怎么来的？" 用自然、轻松的语气回答。绘本是最好的媒介，翻开故事书，边看边聊。</p>
+            </div>
+            <div class="guide-card">
+                <div class="icon">🎯</div>
+                <h3>正确的年龄，正确的内容</h3>
+                <p>3-6岁：认识身体部位、出生概念。6-9岁：了解身体变化、隐私与安全。9-12岁：青春期准备、人际关系。</p>
+            </div>
+            <div class="guide-card">
+                <div class="icon">❤️</div>
+                <h3>用绘本讲故事</h3>
+                <p>绘本中的角色和故事让孩子感到安全。家长可以和孩子一起看插图、讨论情节，让学习变得自然又有趣。</p>
+            </div>
+            <div class="guide-card">
+                <div class="icon">🛡️</div>
+                <h3>身体安全教育</h3>
+                <p>教会孩子"身体是我们的好朋友"——认识隐私部位、学会说"不"、知道遇到不舒服的事要告诉爸爸妈妈。</p>
+            </div>
+            <div class="guide-card">
+                <div class="icon">🌟</div>
+                <h3>积极正面的态度</h3>
+                <p>性教育不是"不好的事"。用积极、正面的语言介绍身体和生命，帮助孩子建立健康的自我认知和身体意象。</p>
+            </div>
+            <div class="guide-card">
+                <div class="icon">📝</div>
+                <h3>常见问题解答</h3>
+                <p>孩子问"为什么我和妹妹不一样"——自然回答男孩女孩身体不同。孩子问"宝宝是怎么生出来的"——用绘本里的故事回答就好。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="main-footer" id="about">
+    <p>🌱 小种子成长记 · 儿童性教育绘本</p>
+    <p>用爱和知识，守护每一个孩子的健康成长</p>
+    <p style="margin-top:0.8rem; font-size:0.8rem;">
+        本网站内容仅供参考，建议家长陪同孩子一起阅读和讨论。
+    </p>
+</footer>
+
+<!-- ===== Reader Overlay ===== -->
+<div class="reader-overlay" id="readerOverlay"></div>
+
+<!-- ===== Reader Panel ===== -->
+<div class="reader-panel" id="readerPanel">
+    <div class="reader-container" id="readerContainer">
+        <div class="reader-header">
+            <span class="book-title" id="readerTitle">📖 绘本标题</span>
+            <button class="reader-close" onclick="closeReader()">✕</button>
+        </div>
+        <div class="reader-progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width:0%"></div>
+            </div>
+            <span class="progress-text" id="progressText">1 / 1</span>
+        </div>
+        <div class="page-dots" id="pageDots"></div>
+        <div class="story-page" id="storyPage">
+            <div class="story-page-inner" id="storyContent"></div>
+        </div>
+        <div class="reader-nav">
+            <button id="prevBtn" onclick="prevPage()">◀ 上一页</button>
+            <button id="nextBtn" class="btn-primary" onclick="nextPage()">下一页 ▶</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== Data =====
+const books = [
+    {
+        id: 0,
+        title: '我从哪里来',
+        icon: '👶',
+        coverClass: 'c1',
+        tag: '3-6岁',
+        tagClass: 'tag-age3',
+        desc: '用温馨的故事，解答每个孩子都问过的经典问题。',
+        pages: [
+            {
+                illustration: '🌱',
+                content: `
+                    <h2>一颗小种子的故事</h2>
+                    <p>小乐问妈妈："妈妈，我是从哪里来的呀？"</p>
+                    <p>妈妈笑了笑，把小乐抱在腿上，翻开一本漂亮的画册……</p>
+                    <p>"宝贝，你是一颗<strong>小种子</strong>长大的哦。"</p>
+                    <div class="tip-box">
+                        <div class="tip-label">💡 给爸爸妈妈的话</div>
+                        <p>用"种子"比喻生命的开始，既科学又充满诗意。孩子能感受到生命的奇妙和珍贵。</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '❤️',
+                content: `
+                    <h2>爸爸妈妈的爱</h2>
+                    <p>"爸爸和妈妈相爱了，我们组成了一个温暖的家。"</p>
+                    <p>"爸爸身体里有一颗很小很小的<strong>种子</strong>，妈妈身体里有一颗很小很小的<strong>卵子</strong>。"</p>
+                    <p>"因为爱，这两颗小种子相遇了，它们抱在一起……"</p>
+                    <div class="page-question">
+                        <div class="q-label">🤔 和孩子聊聊</div>
+                        <p>问问孩子：你觉得爱是什么感觉？爸爸妈妈是怎么表达对你的爱的？</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '👶',
+                content: `
+                    <h2>在妈妈肚子里长大</h2>
+                    <p>"然后这颗小种子就在妈妈肚子里一个叫<strong>子宫</strong>的温暖小房子里住下了。"</p>
+                    <p>刚开始，小种子小得像芝麻粒，慢慢地长出了小手、小脚……</p>
+                    <p>妈妈每天都和小种子说话，爸爸会把耳朵贴在肚子上听。</p>
+                    <div class="tip-box">
+                        <div class="tip-label">💡 小知识</div>
+                        <p>宝宝在妈妈肚子里大约要住 40 周（9个多月）。这段时间叫做<strong>怀孕</strong>。</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '🏥',
+                content: `
+                    <h2>哇，出来了！</h2>
+                    <p>"当小种子长成了小宝宝，妈妈说：'宝贝，该出来和大家见面啦！'"</p>
+                    <p>医生和护士阿姨都来帮忙，妈妈很勇敢、很努力。</p>
+                    <p>"哇——" 一声响亮的哭声，小宝宝出生了！</p>
+                    <p>爸爸激动得眼泪都流出来了："这是我们的孩子！"</p>
+                `
+            },
+            {
+                illustration: '🎂',
+                content: `
+                    <h2>欢迎你，小宝贝！</h2>
+                    <p>全家人都在欢迎这个小生命的到来。</p>
+                    <p>爷爷奶奶、外公外婆都来看望，大家说："宝宝真可爱！"</p>
+                    <p>妈妈抱着小宝宝，轻轻地说：</p>
+                    <p><strong>"欢迎你来到这个世界，我的小宝贝。"</strong></p>
+                    <div class="tip-box">
+                        <div class="tip-label">💖 亲子共读时间</div>
+                        <p>和孩子一起翻看小时候的照片，讲讲他/她出生那一年的故事。让孩子感受到：<strong>你的到来，是全家最幸福的事。</strong></p>
+                    </div>
+                `
+            }
+        ]
+    },
+    {
+        id: 1,
+        title: '认识我的身体',
+        icon: '🖐️',
+        coverClass: 'c2',
+        tag: '3-6岁',
+        tagClass: 'tag-age3',
+        desc: '身体是我们最好的朋友，一起来认识它吧！',
+        pages: [
+            {
+                illustration: '🖐️',
+                content: `
+                    <h2>身体，你好！</h2>
+                    <p>早上起床，小乐对着镜子说："身体，早上好！"</p>
+                    <p>眼睛眨呀眨，鼻子闻一闻，嘴巴笑一笑，耳朵听一听。</p>
+                    <p>我们的身体真奇妙，每个部位都有自己的本领呢！</p>
+                    <div class="tip-box">
+                        <div class="tip-label">🎵 亲子活动</div>
+                        <p>和孩子一起唱"头、肩膀、膝盖、脚"，边唱边指认身体部位，在游戏中认识身体。</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '🙈',
+                content: `
+                    <h2>身体的小秘密</h2>
+                    <p>身体有些部位是<strong>可以大方展示的</strong>：手、脚、脸、胳膊……</p>
+                    <p>但有些部位是<strong>隐私部位</strong>，需要穿衣服遮住：</p>
+                    <p>男孩的隐私部位是<strong>小雀雀和屁股</strong>。</p>
+                    <p>女孩的隐私部位是<strong>胸部、私处和屁股</strong>。</p>
+                    <p>它们的名字叫<strong>生殖器官</strong>，是很重要的身体部位。</p>
+                    <div class="page-question">
+                        <div class="q-label">🤔 和孩子聊聊</div>
+                        <p>问问孩子：你知道哪些部位是隐私部位吗？为什么需要保护它们？</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '🫂',
+                content: `
+                    <h2>男孩和女孩</h2>
+                    <p>小乐发现，男孩和女孩的身体有些不一样。</p>
+                    <p>男孩有<strong>阴茎</strong>（小雀雀）和<strong>阴囊</strong>，女孩有<strong>阴道</strong>和<strong>乳房</strong>。</p>
+                    <p>虽然身体不一样，但我们都是<strong>平等</strong>的、<strong>珍贵</strong>的。</p>
+                    <p>不管是男孩还是女孩，都可以勇敢、温柔、爱哭、爱笑。</p>
+                    <div class="tip-box">
+                        <div class="tip-label">💡 重要提醒</div>
+                        <p>告诉孩子：每个人的身体都是独特的，都值得被尊重。不要因为身体不同而取笑别人。</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '🧼',
+                content: `
+                    <h2>爱护我的身体</h2>
+                    <p>身体是我们最好的朋友，我们要好好爱护它：</p>
+                    <p>🧽 勤洗手、勤洗澡，保持干净整洁</p>
+                    <p>🍎 吃健康的食物，身体才有能量</p>
+                    <p>🏃 每天运动，让身体更强壮</p>
+                    <p>😴 早睡早起，身体才能好好休息</p>
+                    <p><strong>保护好自己的身体，就是爱自己！</strong></p>
+                `
+            }
+        ]
+    },
+    {
+        id: 2,
+        title: '我的身体我做主',
+        icon: '🛡️',
+        coverClass: 'c3',
+        tag: '4-7岁',
+        tagClass: 'tag-age5',
+        desc: '学会自我保护，勇敢说"不"！',
+        pages: [
+            {
+                illustration: '🛡️',
+                content: `
+                    <h2>身体是自己的</h2>
+                    <p>小乐知道了一个很重要的道理：</p>
+                    <p><strong>身体是我自己的，谁都不能随便碰！</strong></p>
+                    <p>哪怕是好朋友、亲戚、老师……</p>
+                    <p>只要我不愿意，我就有权利说"不"。</p>
+                    <div class="tip-box">
+                        <div class="tip-label">💖 给爸爸妈妈的话</div>
+                        <p>从小培养孩子的身体自主权意识，是预防儿童性侵害最重要的一步。</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '🙅',
+                content: `
+                    <h2>学会说"不"</h2>
+                    <p>如果有人想碰你的隐私部位，要大声说：</p>
+                    <p style="font-size:1.5rem;text-align:center;font-weight:700;color:#E8976A;">
+                        "不行！我不愿意！"
+                    </p>
+                    <p>然后赶快跑开，告诉爸爸妈妈或者你信任的大人。</p>
+                    <p>记住：<strong>这不是你的错，你做得对！</strong></p>
+                    <div class="page-question">
+                        <div class="q-label">🎭 角色扮演</div>
+                        <p>和孩子练习说"不"——用坚定的语气、大声说出来。让孩子知道，遇到不舒服的事一定要告诉家长。</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '🤝',
+                content: `
+                    <h2>好的接触 · 不好的接触</h2>
+                    <p>好的接触让人感到<strong>温暖、安全、舒服</strong>：</p>
+                    <p>🤗 妈妈的拥抱、爸爸的牵手、朋友的击掌</p>
+                    <br>
+                    <p>不好的接触让人感到<strong>紧张、害怕、不舒服</strong>：</p>
+                    <p>😰 有人让你保密、有人碰你的隐私部位、有人让你看奇怪的照片或视频</p>
+                    <div class="tip-box">
+                        <div class="tip-label">🛡️ 身体安全守则</div>
+                        <p>① 背心短裤盖住的地方是禁区 ② 不替坏人保守秘密 ③ 遇到危险找警察或家长</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '👨‍👩‍👧',
+                content: `
+                    <h2>信任的大人</h2>
+                    <p>每个孩子都要有一个"<strong>安全名单</strong>"：</p>
+                    <p>上面写着你可以完全信任的大人的名字——</p>
+                    <p>爸爸、妈妈、爷爷、奶奶、老师……</p>
+                    <p>遇到任何让你困惑、害怕、难过的事情，</p>
+                    <p>都可以告诉他们。他们会相信你、保护你。</p>
+                    <p><strong>你永远不是一个人。</strong></p>
+                `
+            }
+        ]
+    },
+    {
+        id: 3,
+        title: '男孩女孩都一样',
+        icon: '🌈',
+        coverClass: 'c4',
+        tag: '4-7岁',
+        tagClass: 'tag-age5',
+        desc: '尊重差异，拥抱平等。每个孩子都是独一无二的。',
+        pages: [
+            {
+                illustration: '🌈',
+                content: `
+                    <h2>我们不一样，我们都一样</h2>
+                    <p>男孩喜欢踢球，女孩也喜欢踢球。</p>
+                    <p>女孩喜欢芭比，男孩也可以喜欢芭比。</p>
+                    <p><strong>兴趣爱好没有男孩女孩之分</strong>，</p>
+                    <p>每个人都有权利喜欢自己喜欢的东西。</p>
+                    <div class="tip-box">
+                        <div class="tip-label">💡 家长小贴士</div>
+                        <p>避免说"男孩就要勇敢""女孩就要文静"——每个孩子都有自己独特的性格和天赋。</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '💪',
+                content: `
+                    <h2>你可以成为任何你想成为的人</h2>
+                    <p>女生可以做医生、科学家、消防员、宇航员！</p>
+                    <p>男生可以做护士、老师、舞蹈家、厨师！</p>
+                    <p>职业不分男女，梦想不分性别。</p>
+                    <p>只要你努力，就能成为自己想成为的人。</p>
+                    <div class="page-question">
+                        <div class="q-label">🎨 和孩子聊聊</div>
+                        <p>问孩子：你长大想做什么？为什么？——不管答案是什么，都给予鼓励和支持。</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '🤗',
+                content: `
+                    <h2>互相尊重，互相帮助</h2>
+                    <p>在学校里，小乐和同学们互相帮助：</p>
+                    <p>"你搬不动我来帮你！" "我们一起画画吧！"</p>
+                    <p>不管对方是男孩还是女孩，</p>
+                    <p>我们都应该<strong>尊重</strong>彼此，<strong>关心</strong>彼此。</p>
+                    <p>不嘲笑、不欺负、不排斥任何人。</p>
+                    <p><strong>因为每个人都是独一无二的宝贝。</strong></p>
+                `
+            }
+        ]
+    },
+    {
+        id: 4,
+        title: '我的家庭很温暖',
+        icon: '🏡',
+        coverClass: 'c5',
+        tag: '3-6岁',
+        tagClass: 'tag-age3',
+        desc: '爱是家庭的纽带，每个家庭都不同但都充满爱。',
+        pages: [
+            {
+                illustration: '🏡',
+                content: `
+                    <h2>家，是爱的港湾</h2>
+                    <p>小乐的家有爸爸、妈妈、小乐，还有一只叫"团团"的小猫咪。</p>
+                    <p>每个家庭都不一样——</p>
+                    <p>有的家庭有<strong>两个爸爸或两个妈妈</strong>，</p>
+                    <p>有的家庭有<strong>一个爸爸或一个妈妈</strong>，</p>
+                    <p>有的家庭和<strong>爷爷奶奶一起住</strong>……</p>
+                    <p>但每个家庭都有一个共同点：<strong>充满爱</strong>。</p>
+                `
+            },
+            {
+                illustration: '❤️',
+                content: `
+                    <h2>爱有不同的表达方式</h2>
+                    <p>爸爸的爱是：下班回家陪你玩举高高。</p>
+                    <p>妈妈的爱是：晚上给你讲故事、亲亲你的额头。</p>
+                    <p>爷爷的爱是：偷偷给你买喜欢的糖果。</p>
+                    <p>奶奶的爱是：做你最爱吃的饺子。</p>
+                    <p>——爱的方式有很多种，但每一种都很温暖。</p>
+                    <div class="page-question">
+                        <div class="q-label">💬 亲子互动</div>
+                        <p>问问孩子：你觉得妈妈/爸爸/家人是怎么爱你的？你又是怎么爱他们的？</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '🌍',
+                content: `
+                    <h2>世界上有各种各样的家庭</h2>
+                    <p>有些家庭只有一个孩子，有些家庭有好几个孩子。</p>
+                    <p>有些孩子是被收养的——爸爸妈妈选择了他们，用加倍的爱来欢迎他们。</p>
+                    <p>世界上有千千万万个家庭，</p>
+                    <p>但<strong>爱</strong>，是所有家庭的共通语言。</p>
+                    <p>只要一家人互相爱着彼此，就是最温暖的家。</p>
+                    <div class="tip-box">
+                        <div class="tip-label">💖 告诉孩子</div>
+                        <p>不管你来自什么样的家庭，爸爸妈妈都永远爱你。家就是那个永远为你敞开大门的地方。</p>
+                    </div>
+                `
+            }
+        ]
+    },
+    {
+        id: 5,
+        title: '青春期的悄悄话',
+        icon: '🦋',
+        coverClass: 'c6',
+        tag: '7-12岁',
+        tagClass: 'tag-age7',
+        desc: '身体在悄悄变化，别担心，这是长大的信号！',
+        pages: [
+            {
+                illustration: '🦋',
+                content: `
+                    <h2>蝴蝶破茧的时刻</h2>
+                    <p>就像毛毛虫变成蝴蝶一样，</p>
+                    <p>每个孩子都会经历<strong>青春期</strong>——</p>
+                    <p>身体从儿童成长为成年人的奇妙过程。</p>
+                    <p>这些变化是<strong>正常的、自然的、美好的</strong>。</p>
+                    <p>每个人的青春期开始时间不同，不用和别人比较。</p>
+                    <div class="tip-box">
+                        <div class="tip-label">💡 家长须知</div>
+                        <p>女孩青春期通常 8-13 岁开始，男孩 9-14 岁开始。提前和孩子聊聊这些变化，帮助他们做好心理准备。</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '📈',
+                content: `
+                    <h2>身体的变化</h2>
+                    <p><strong>女孩的变化：</strong></p>
+                    <p>🌸 乳房开始发育</p>
+                    <p>🌸 身高快速长高</p>
+                    <p>🌸 来月经——这是身体成熟的标志</p>
+                    <br>
+                    <p><strong>男孩的变化：</strong></p>
+                    <p>🌱 阴茎和睾丸变大</p>
+                    <p>🌱 出现遗精——这是身体在制造精子的信号</p>
+                    <p>🌱 声音变低、长胡须</p>
+                    <div class="page-question">
+                        <div class="q-label">🤗 和孩子聊聊</div>
+                        <p>告诉孩子：这些变化在每个人身上发生的时间不同。如果感到困惑或担心，随时可以和爸爸妈妈聊。</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '💬',
+                content: `
+                    <h2>心里的变化</h2>
+                    <p>除了身体在变化，心里也会有一些新感受：</p>
+                    <p>😊 开始在意别人的看法</p>
+                    <p>😊 有时想和朋友们待在一起，有时想一个人</p>
+                    <p>😊 对异性或同性产生好感</p>
+                    <br>
+                    <p>这些都是<strong>完全正常</strong>的！</p>
+                    <p>重要的是：学会尊重自己的感受，也尊重他人的边界。</p>
+                    <div class="tip-box">
+                        <div class="tip-label">💖 家长的话</div>
+                        <p>青春期的孩子需要更多的理解和空间。保持开放的沟通渠道，让孩子知道——无论发生什么，家永远是最安全的港湾。</p>
+                    </div>
+                `
+            },
+            {
+                illustration: '🌟',
+                content: `
+                    <h2>迎接美好的成长</h2>
+                    <p>青春期不是可怕的，而是<strong>成长的礼物</strong>。</p>
+                    <p>这些变化意味着你正在变成：</p>
+                    <p>更独立的人</p>
+                    <p>更有智慧的人</p>
+                    <p>更懂得爱与被爱的人</p>
+                    <br>
+                    <p><strong>拥抱变化，因为那是生命最美的蜕变。</strong></p>
+                    <br>
+                    <p style="text-align:center;font-size:2rem;">🦋</p>
+                `
+            }
+        ]
+    }
+];
+
+// ===== State =====
+let currentBook = null;
+let currentPage = 0;
+let menuOpen = false;
+
+// ===== Render Books =====
+function renderBooks() {
+    const grid = document.getElementById('booksGrid');
+    grid.innerHTML = books.map((book, index) => `
+        <div class="book-card" onclick="openReader(${index})">
+            <div class="book-cover ${book.coverClass}">${book.icon}</div>
+            <h3>${book.title}</h3>
+            <p>${book.desc}</p>
+            <span class="book-tag ${book.tagClass}">👶 ${book.tag}</span>
+        </div>
+    `).join('');
+}
+
+// ===== Reader =====
+function openReader(index) {
+    currentBook = books[index];
+    currentPage = 0;
+    document.getElementById('readerTitle').textContent = `${currentBook.icon} ${currentBook.title}`;
+    document.getElementById('readerOverlay').classList.add('open');
+    document.getElementById('readerPanel').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    renderPage();
+}
+
+function closeReader() {
+    document.getElementById('readerOverlay').classList.remove('open');
+    document.getElementById('readerPanel').classList.remove('open');
+    document.body.style.overflow = '';
+    currentBook = null;
+}
+
+function renderPage() {
+    if (!currentBook) return;
+    const page = currentBook.pages[currentPage];
+    const total = currentBook.pages.length;
+
+    document.getElementById('storyContent').innerHTML = `
+        <div class="page-illustration ${page.illustration.length > 3 ? 'small' : ''}">${page.illustration}</div>
+        <div class="page-content">${page.content}</div>
+    `;
+
+    // Progress
+    const progress = ((currentPage + 1) / total) * 100;
+    document.getElementById('progressFill').style.width = progress + '%';
+    document.getElementById('progressText').textContent = `${currentPage + 1} / ${total}`;
+
+    // Dots
+    const dotsContainer = document.getElementById('pageDots');
+    dotsContainer.innerHTML = page.dotsHtml = currentBook.pages.map((_, i) =>
+        `<span class="page-dot ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})"></span>`
+    ).join('');
+
+    // Buttons
+    document.getElementById('prevBtn').disabled = currentPage === 0;
+    const nextBtn = document.getElementById('nextBtn');
+    if (currentPage === total - 1) {
+        nextBtn.innerHTML = '✅ 阅读完成';
+        nextBtn.onclick = closeReader;
+    } else {
+        nextBtn.innerHTML = '下一页 ▶';
+        nextBtn.onclick = nextPage;
+    }
+
+    // Scroll to top of reader
+    document.getElementById('readerContainer').scrollTop = 0;
+}
+
+function nextPage() {
+    if (!currentBook) return;
+    if (currentPage < currentBook.pages.length - 1) {
+        currentPage++;
+        renderPage();
+    }
+}
+
+function prevPage() {
+    if (currentPage > 0) {
+        currentPage--;
+        renderPage();
+    }
+}
+
+function goToPage(index) {
+    currentPage = index;
+    renderPage();
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+    if (!currentBook) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (currentPage === currentBook.pages.length - 1) {
+            closeReader();
+        } else {
+            nextPage();
+        }
+    }
+    if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevPage();
+    }
+    if (e.key === 'Escape') {
+        closeReader();
+    }
+});
+
+// ===== Navigation =====
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleMenu() {
+    menuOpen = !menuOpen;
+    document.getElementById('navLinks').classList.toggle('open', menuOpen);
+}
+
+function closeMenu() {
+    menuOpen = false;
+    document.getElementById('navLinks').classList.remove('open');
+}
+
+// ===== Loading =====
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('loading-screen').classList.add('hidden');
+    }, 800);
+});
+
+// ===== Init =====
+renderBooks();
+
+// Handle click outside reader to close
+document.getElementById('readerOverlay').addEventListener('click', closeReader);
+
+// Prevent click inside reader from bubbling
+document.getElementById('readerContainer').addEventListener('click', (e) => e.stopPropagation());
+</script>
+
+</body>
+</html>
